@@ -1,4 +1,4 @@
-import { NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { Prisma } from '@prisma/client';
 import { startOfDay } from 'date-fns';
 import { prisma } from '@/lib/db';
@@ -234,6 +234,55 @@ export async function PUT(
     return errorResponse(
       ErrorCode.DATABASE_ERROR,
       'An unexpected error occurred while updating the expense'
+    );
+  }
+}
+
+/**
+ * DELETE /api/expenses/[id]
+ * Deletes an expense by ID
+ *
+ * @param _request - Next.js request object (unused)
+ * @param context - Route context containing the expense ID parameter
+ * @returns 204 on successful deletion (no content)
+ * @returns 404 with NOT_FOUND if expense doesn't exist
+ * @returns 500 on unexpected errors
+ */
+export async function DELETE(
+  _request: NextRequest,
+  context: RouteParams
+): Promise<NextResponse> {
+  try {
+    // Extract id from route params (Next.js 15 async params)
+    const { id } = await context.params;
+
+    // Check if expense exists before deleting
+    const existingExpense = await prisma.expense.findUnique({
+      where: { id },
+    });
+
+    if (!existingExpense) {
+      return errorResponse(
+        ErrorCode.NOT_FOUND,
+        'Expense not found'
+      );
+    }
+
+    // Delete the expense
+    await prisma.expense.delete({
+      where: { id },
+    });
+
+    // Return 204 No Content on successful deletion
+    return new NextResponse(null, { status: 204 });
+  } catch (error) {
+    // Log unexpected errors to console
+    console.error('Error deleting expense:', error);
+
+    // Return generic database error for unexpected errors
+    return errorResponse(
+      ErrorCode.DATABASE_ERROR,
+      'An unexpected error occurred while deleting the expense'
     );
   }
 }
