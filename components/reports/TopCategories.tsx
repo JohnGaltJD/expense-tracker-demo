@@ -35,6 +35,8 @@ export interface TopCategoriesProps {
   title?: string;
   /** Whether to show medal icons for top 3 (default: true) */
   showMedals?: boolean;
+  /** Optional callback when add expense button is clicked in empty state */
+  onAddExpense?: () => void;
 }
 
 /**
@@ -95,6 +97,7 @@ export default function TopCategories({
   topN = 5,
   title = 'Top Categories',
   showMedals = true,
+  onAddExpense,
 }: TopCategoriesProps): React.ReactElement {
   // Sort data by amount descending and take top N categories
   const sortedData = useMemo(() => {
@@ -131,6 +134,14 @@ export default function TopCategories({
           </div>
           <p className="text-gray-500 text-sm font-medium">No category data available</p>
           <p className="text-gray-400 text-xs mt-1">Add expenses to see your top categories</p>
+          {onAddExpense && (
+            <button
+              onClick={onAddExpense}
+              className="mt-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
+            >
+              Add Expense
+            </button>
+          )}
         </div>
       </Card>
     );

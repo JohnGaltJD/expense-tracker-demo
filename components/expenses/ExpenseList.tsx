@@ -33,14 +33,24 @@ export interface ExpenseListProps {
   onPageChange: (offset: number) => void;
   /** Callback when delete is confirmed for an expense */
   onDelete: (expense: ExpenseWithCategory) => void | Promise<void>;
+  /** Optional callback when add expense button is clicked in empty state */
+  onAddExpense?: () => void;
   /** Optional className for the container */
   className?: string;
 }
 
 /**
+ * Props for the EmptyState component
+ */
+interface EmptyStateProps {
+  /** Optional callback when the CTA button is clicked */
+  onAddExpense?: () => void;
+}
+
+/**
  * Empty state component displayed when no expenses match filters
  */
-function EmptyState(): ReactElement {
+function EmptyState({ onAddExpense }: EmptyStateProps): ReactElement {
   return (
     <Card padding="lg" className="text-center">
       <div className="flex flex-col items-center gap-4 py-8">
@@ -53,6 +63,11 @@ function EmptyState(): ReactElement {
             No expenses match your current filters. Try adjusting your search criteria or add a new expense.
           </p>
         </div>
+        {onAddExpense && (
+          <Button variant="primary" onClick={onAddExpense}>
+            Add Your First Expense
+          </Button>
+        )}
       </div>
     </Card>
   );
@@ -194,11 +209,12 @@ export default function ExpenseList({
   pagination,
   onPageChange,
   onDelete,
+  onAddExpense,
   className = '',
 }: ExpenseListProps): ReactElement {
   // Show empty state when no expenses
   if (expenses.length === 0) {
-    return <EmptyState />;
+    return <EmptyState onAddExpense={onAddExpense} />;
   }
 
   return (

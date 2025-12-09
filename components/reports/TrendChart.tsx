@@ -53,6 +53,8 @@ export interface TrendChartProps {
   showRangeSelector?: boolean;
   /** Color for the line (default: primary blue) */
   lineColor?: string;
+  /** Optional callback when add expense button is clicked in empty state */
+  onAddExpense?: () => void;
 }
 
 /**
@@ -148,6 +150,7 @@ export default function TrendChart({
   chartHeight = 350,
   showRangeSelector = true,
   lineColor = '#2563eb',
+  onAddExpense,
 }: TrendChartProps): React.ReactElement {
   // Transform data for the LineChart component
   const chartData = useMemo(() => {
@@ -240,6 +243,14 @@ export default function TrendChart({
             </div>
             <p className="text-gray-500 text-sm font-medium">No trend data available</p>
             <p className="text-gray-400 text-xs mt-1">Add expenses to see spending trends</p>
+            {onAddExpense && (
+              <button
+                onClick={onAddExpense}
+                className="mt-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
+              >
+                Add Expense
+              </button>
+            )}
           </div>
         </div>
       </Card>

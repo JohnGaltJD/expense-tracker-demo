@@ -490,6 +490,7 @@ export default function ExpensesPage(): React.JSX.Element {
             pagination={pagination}
             onPageChange={handlePageChange}
             onDelete={handleDelete}
+            onAddExpense={handleAddExpense}
           />
         </div>
       )}

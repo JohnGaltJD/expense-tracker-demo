@@ -40,6 +40,8 @@ export interface CategoryComparisonProps {
   title?: string;
   /** Height of the chart in pixels (default: 350) */
   chartHeight?: number;
+  /** Optional callback when add expense button is clicked in empty state */
+  onAddExpense?: () => void;
 }
 
 /**
@@ -104,6 +106,7 @@ export default function CategoryComparison({
   topN = 10,
   title = 'Category Comparison',
   chartHeight = 350,
+  onAddExpense,
 }: CategoryComparisonProps): React.ReactElement {
   // Sort data by amount descending and take top N categories
   const sortedData = useMemo(() => {
@@ -169,6 +172,14 @@ export default function CategoryComparison({
           </div>
           <p className="text-gray-500 text-sm font-medium">No category data available</p>
           <p className="text-gray-400 text-xs mt-1">Add expenses to see category comparisons</p>
+          {onAddExpense && (
+            <button
+              onClick={onAddExpense}
+              className="mt-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
+            >
+              Add Expense
+            </button>
+          )}
         </div>
       </Card>
     );

@@ -389,6 +389,7 @@ export default function CategoriesPage(): JSX.Element {
           categories={categories}
           onEdit={handleEdit}
           onDelete={handleDeleteClick}
+          onAddCategory={() => setIsAddModalOpen(true)}
         />
       )}
 

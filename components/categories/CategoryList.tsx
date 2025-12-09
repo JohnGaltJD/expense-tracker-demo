@@ -17,6 +17,8 @@ export interface CategoryListProps {
   onEdit: (category: CategoryWithExpenseCount) => void;
   /** Callback when delete button is clicked for a category */
   onDelete: (category: CategoryWithExpenseCount) => void;
+  /** Optional callback when add category button is clicked in empty state */
+  onAddCategory?: () => void;
 }
 
 /**
@@ -31,9 +33,17 @@ function formatBudget(budget: number | null): string | null {
 }
 
 /**
+ * Props for the EmptyState component
+ */
+interface EmptyStateProps {
+  /** Optional callback when the CTA button is clicked */
+  onAddCategory?: () => void;
+}
+
+/**
  * Empty state component displayed when no categories exist
  */
-function EmptyState(): ReactElement {
+function EmptyState({ onAddCategory }: EmptyStateProps): ReactElement {
   return (
     <Card padding="lg" className="text-center">
       <div className="flex flex-col items-center gap-4 py-8">
@@ -46,6 +56,11 @@ function EmptyState(): ReactElement {
             Get started by creating your first category to organize your expenses.
           </p>
         </div>
+        {onAddCategory && (
+          <Button variant="primary" onClick={onAddCategory}>
+            Add Your First Category
+          </Button>
+        )}
       </div>
     </Card>
   );
@@ -169,10 +184,11 @@ export default function CategoryList({
   categories,
   onEdit,
   onDelete,
+  onAddCategory,
 }: CategoryListProps): ReactElement {
   // Show empty state when no categories
   if (categories.length === 0) {
-    return <EmptyState />;
+    return <EmptyState onAddCategory={onAddCategory} />;
   }
 
   return (

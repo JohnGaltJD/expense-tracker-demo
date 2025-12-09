@@ -2240,7 +2240,7 @@
       "dependencies": [
         "P2-UI-001"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/ErrorBoundary.tsx"
       ],

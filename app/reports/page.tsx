@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   format,
   subDays,
@@ -268,6 +269,8 @@ function generateAvailableMonths(): MonthOption[] {
  * All reports are filterable by a shared date range.
  */
 export default function ReportsPage(): React.ReactElement {
+  const router = useRouter();
+
   // State for date range filter
   const [selectedMonth, setSelectedMonth] = useState<string>(
     format(new Date(), 'yyyy-MM')
@@ -482,6 +485,13 @@ export default function ReportsPage(): React.ReactElement {
     [fetchCategoryReport, fetchTrendReport]
   );
 
+  /**
+   * Navigate to add expense page
+   */
+  const handleAddExpense = useCallback(() => {
+    router.push('/expenses/new');
+  }, [router]);
+
   // Fetch initial data on mount
   useEffect(() => {
     fetchMonthlyReport(selectedMonth);
@@ -591,6 +601,7 @@ export default function ReportsPage(): React.ReactElement {
                 }
                 title="Spending Trend"
                 showRangeSelector={true}
+                onAddExpense={handleAddExpense}
               />
             )}
           </div>
@@ -634,6 +645,7 @@ export default function ReportsPage(): React.ReactElement {
                   categoryData={categoryData}
                   topN={10}
                   title="Category Comparison"
+                  onAddExpense={handleAddExpense}
                 />
               )}
             </div>
@@ -676,6 +688,7 @@ export default function ReportsPage(): React.ReactElement {
                   topN={5}
                   title="Top Categories"
                   showMedals={true}
+                  onAddExpense={handleAddExpense}
                 />
               )}
             </div>
