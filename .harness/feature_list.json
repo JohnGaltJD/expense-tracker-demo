@@ -606,7 +606,7 @@
       "dependencies": [
         "P1-FND-001"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/ui/Button.tsx",
         "components/ui/Input.tsx",
