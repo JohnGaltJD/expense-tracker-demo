@@ -1826,7 +1826,7 @@
       "dependencies": [
         "P1-FND-002"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/charts/BarChart.tsx",
         "components/charts/LineChart.tsx"
