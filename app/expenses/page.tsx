@@ -329,13 +329,15 @@ export default function ExpensesPage(): React.JSX.Element {
         const response = await fetch(`/api/expenses/${expense.id}`, {
           method: 'DELETE',
         });
-        const data: DeleteApiResponse = await response.json();
 
-        if (data.success) {
+        // 204 No Content means successful deletion (no response body)
+        if (response.status === 204 || response.ok) {
           toast.success('Expense deleted successfully');
           // Refetch expenses after deletion
           fetchExpenses(filters, pagination.offset);
         } else {
+          // Try to parse error response
+          const data: DeleteApiResponse = await response.json();
           toast.error(data.error?.message || 'Failed to delete expense');
         }
       } catch (err) {
