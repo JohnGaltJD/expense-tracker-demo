@@ -761,7 +761,7 @@
         "P2-UI-003",
         "P2-UI-004"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "app/categories/page.tsx"
       ],
