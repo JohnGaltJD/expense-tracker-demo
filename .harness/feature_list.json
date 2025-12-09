@@ -534,7 +534,7 @@
       "dependencies": [
         "P2-API-001"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "app/api/categories/[id]/route.ts"
       ],
