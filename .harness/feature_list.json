@@ -2127,7 +2127,7 @@
         "P2-UI-005",
         "P2-UI-001"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "app/settings/page.tsx"
       ],
