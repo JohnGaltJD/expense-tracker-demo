@@ -1602,7 +1602,7 @@
         "P3-API-012",
         "P2-UI-001"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/dashboard/BudgetProgress.tsx"
       ],

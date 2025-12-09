@@ -6,6 +6,7 @@ import { Plus } from 'lucide-react';
 import SpendingSummary from '@/components/dashboard/SpendingSummary';
 import SpendingByCategory, { type CategorySpendingData } from '@/components/dashboard/SpendingByCategory';
 import RecentExpenses from '@/components/dashboard/RecentExpenses';
+import BudgetProgress from '@/components/dashboard/BudgetProgress';
 import Card from '@/components/ui/Card';
 import type { ExpenseWithCategory } from '@/types/expense';
 
@@ -33,6 +34,21 @@ interface CategoryData {
 }
 
 /**
+ * Category data from GET /api/categories
+ */
+interface CategoryWithBudget {
+  id: string;
+  name: string;
+  color: string;
+  icon: string;
+  budget: number | null;
+  createdAt: string;
+  _count: {
+    expenses: number;
+  };
+}
+
+/**
  * API response structure for summary endpoint
  */
 interface SummaryResponse {
@@ -49,6 +65,14 @@ interface CategoryResponse {
 }
 
 /**
+ * API response structure for categories endpoint
+ */
+interface CategoriesResponse {
+  success: boolean;
+  data: CategoryWithBudget[];
+}
+
+/**
  * API response structure for expenses endpoint
  */
 interface ExpensesResponse {
@@ -60,6 +84,17 @@ interface ExpensesResponse {
     offset: number;
     hasMore: boolean;
   };
+}
+
+/**
+ * Combined budget data for display
+ */
+interface BudgetDisplayData {
+  categoryId: string;
+  categoryName: string;
+  color: string;
+  spent: number;
+  budget: number;
 }
 
 /**
@@ -130,11 +165,40 @@ function RecentExpensesSkeleton(): React.ReactElement {
 }
 
 /**
+ * Loading skeleton component for the budget tracking card
+ */
+function BudgetTrackingSkeleton(): React.ReactElement {
+  return (
+    <Card padding="lg" shadow="md" rounded="lg">
+      <div className="animate-pulse">
+        <div className="h-6 w-40 bg-gray-200 rounded mb-4"></div>
+        <div className="space-y-4">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="space-y-2">
+              <div className="flex justify-between">
+                <div className="h-4 w-24 bg-gray-200 rounded"></div>
+                <div className="h-4 w-12 bg-gray-200 rounded"></div>
+              </div>
+              <div className="h-2 w-full bg-gray-200 rounded"></div>
+              <div className="flex justify-between">
+                <div className="h-3 w-20 bg-gray-200 rounded"></div>
+                <div className="h-3 w-16 bg-gray-200 rounded"></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+/**
  * Dashboard homepage component
  *
  * Displays:
  * - Spending summary for the current month
  * - Pie chart showing spending by category
+ * - Budget tracking for categories with budgets
  * - List of 5 most recent expenses
  * - Floating action button to add new expense
  */
@@ -142,6 +206,7 @@ export default function Home(): React.ReactElement {
   const [summaryData, setSummaryData] = useState<SummaryData | null>(null);
   const [categoryData, setCategoryData] = useState<CategorySpendingData[]>([]);
   const [recentExpenses, setRecentExpenses] = useState<ExpenseWithCategory[]>([]);
+  const [budgetData, setBudgetData] = useState<BudgetDisplayData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -152,16 +217,18 @@ export default function Home(): React.ReactElement {
 
       try {
         // Fetch all data in parallel
-        const [summaryRes, categoryRes, expensesRes] = await Promise.all([
+        const [summaryRes, categoryRes, expensesRes, categoriesRes] = await Promise.all([
           fetch('/api/reports/summary'),
           fetch('/api/reports/by-category'),
           fetch('/api/expenses?limit=5'),
+          fetch('/api/categories'),
         ]);
 
         // Parse responses
         const summaryJson: SummaryResponse = await summaryRes.json();
         const categoryJson: CategoryResponse = await categoryRes.json();
         const expensesJson: ExpensesResponse = await expensesRes.json();
+        const categoriesJson: CategoriesResponse = await categoriesRes.json();
 
         // Check for errors
         if (!summaryRes.ok || !summaryJson.success) {
@@ -174,6 +241,10 @@ export default function Home(): React.ReactElement {
 
         if (!expensesRes.ok || !expensesJson.success) {
           throw new Error('Failed to fetch recent expenses');
+        }
+
+        if (!categoriesRes.ok || !categoriesJson.success) {
+          throw new Error('Failed to fetch categories');
         }
 
         // Update state with fetched data
@@ -191,6 +262,29 @@ export default function Home(): React.ReactElement {
         setCategoryData(transformedCategoryData);
 
         setRecentExpenses(expensesJson.data);
+
+        // Build budget display data by matching categories with budgets to spending data
+        const spendingMap = new Map<string, number>(
+          categoryJson.data.map((cat) => [cat.categoryId, cat.totalSpent])
+        );
+
+        const budgetDisplayData: BudgetDisplayData[] = categoriesJson.data
+          .filter((cat) => cat.budget !== null && cat.budget !== undefined)
+          .map((cat) => ({
+            categoryId: cat.id,
+            categoryName: cat.name,
+            color: cat.color,
+            spent: spendingMap.get(cat.id) || 0,
+            budget: cat.budget as number,
+          }))
+          .sort((a, b) => {
+            // Sort by percentage used (descending) so most concerning budgets appear first
+            const aPercentage = a.budget > 0 ? (a.spent / a.budget) * 100 : 0;
+            const bPercentage = b.budget > 0 ? (b.spent / b.budget) * 100 : 0;
+            return bPercentage - aPercentage;
+          });
+
+        setBudgetData(budgetDisplayData);
       } catch (err) {
         console.error('Error fetching dashboard data:', err);
         setError(err instanceof Error ? err.message : 'An unexpected error occurred');
@@ -278,6 +372,77 @@ export default function Home(): React.ReactElement {
               <ChartSkeleton />
             ) : (
               <SpendingByCategory data={categoryData} />
+            )}
+          </div>
+
+          {/* Budget Tracking Section */}
+          <div className="lg:col-span-2">
+            {isLoading ? (
+              <BudgetTrackingSkeleton />
+            ) : (
+              <Card padding="lg" shadow="md" rounded="lg">
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">
+                  Budget Tracking
+                </h2>
+                {budgetData.length === 0 ? (
+                  <div className="text-center py-8">
+                    <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-gray-100 flex items-center justify-center">
+                      <svg
+                        className="w-6 h-6 text-gray-400"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                        />
+                      </svg>
+                    </div>
+                    <p className="text-gray-500 text-sm">
+                      No budgets configured yet.
+                    </p>
+                    <p className="text-gray-400 text-xs mt-1">
+                      Set budgets for your categories to track spending limits.
+                    </p>
+                    <Link
+                      href="/categories"
+                      className="inline-flex items-center mt-4 text-sm text-primary hover:text-primary-700 font-medium"
+                    >
+                      Manage Categories
+                      <svg
+                        className="w-4 h-4 ml-1"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M9 5l7 7-7 7"
+                        />
+                      </svg>
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {budgetData.map((item) => (
+                      <BudgetProgress
+                        key={item.categoryId}
+                        categoryName={item.categoryName}
+                        spent={item.spent}
+                        budget={item.budget}
+                        color={item.color}
+                      />
+                    ))}
+                  </div>
+                )}
+              </Card>
             )}
           </div>
 
