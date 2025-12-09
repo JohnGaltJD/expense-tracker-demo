@@ -1215,7 +1215,7 @@
         "P2-UI-005",
         "P2-UI-006"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/expenses/ExpenseFilters.tsx"
       ],
