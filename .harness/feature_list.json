@@ -1717,7 +1717,7 @@
         "P3-UI-014",
         "P2-PAGE-005"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [],
       "files_to_modify": [
         "app/page.tsx"
