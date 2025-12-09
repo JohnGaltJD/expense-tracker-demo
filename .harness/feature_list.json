@@ -1446,7 +1446,7 @@
         "P2-UI-001",
         "P1-FND-002"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/dashboard/SpendingByCategory.tsx"
       ],
