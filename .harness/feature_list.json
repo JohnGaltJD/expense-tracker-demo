@@ -1565,7 +1565,7 @@
       "dependencies": [
         "P1-FND-006"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "lib/utils/calculations.ts"
       ],
