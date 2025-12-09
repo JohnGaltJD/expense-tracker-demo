@@ -1936,7 +1936,7 @@
         "P3-API-015",
         "P3-UI-017"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/reports/TrendChart.tsx"
       ],
