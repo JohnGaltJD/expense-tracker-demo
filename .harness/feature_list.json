@@ -166,7 +166,7 @@
       "dependencies": [
         "P1-FND-003"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "dev.db",
         "prisma/migrations/"
