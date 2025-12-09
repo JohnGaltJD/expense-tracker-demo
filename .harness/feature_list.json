@@ -1864,7 +1864,7 @@
         "P2-UI-001",
         "P3-UI-017"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/reports/MonthlySummary.tsx"
       ],
