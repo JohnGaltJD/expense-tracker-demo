@@ -51,7 +51,7 @@
         "npx tsc --noEmit"
       ],
       "dependencies": [],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "package.json",
         "tsconfig.json",
