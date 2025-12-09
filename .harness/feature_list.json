@@ -1141,7 +1141,7 @@
         "P2-API-008",
         "P2-UI-007"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "app/expenses/[id]/page.tsx"
       ],
