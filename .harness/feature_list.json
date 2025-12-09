@@ -874,7 +874,7 @@
       "dependencies": [
         "P2-API-005"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "app/api/expenses/[id]/route.ts"
       ],
