@@ -1059,7 +1059,7 @@
         "P2-UI-006",
         "P1-FND-007"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/expenses/ExpenseForm.tsx"
       ],
