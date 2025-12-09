@@ -1,0 +1,84 @@
+import { NextRequest } from 'next/server';
+import { Prisma } from '@prisma/client';
+import { prisma } from '@/lib/db';
+import { createCategorySchema } from '@/lib/validations/category';
+import { successResponse, errorResponse, ErrorCode } from '@/lib/api-helpers';
+
+/**
+ * POST /api/categories
+ * Creates a new category with validation
+ *
+ * @param request - Next.js request object containing category data in body
+ * @returns 201 with created category on success
+ * @returns 400 with VALIDATION_ERROR on invalid input
+ * @returns 409 with CONFLICT on duplicate name
+ * @returns 500 with DATABASE_ERROR on unexpected errors
+ */
+export async function POST(request: NextRequest) {
+  try {
+    // Parse request body
+    const body = await request.json();
+
+    // Validate request body against schema
+    const parseResult = createCategorySchema.safeParse(body);
+
+    if (!parseResult.success) {
+      // Get the first error for the message
+      const firstError = parseResult.error.errors[0];
+      const errorMessage = firstError?.message || 'Invalid input';
+      const errorField = firstError?.path?.join('.') || undefined;
+
+      return errorResponse(
+        ErrorCode.VALIDATION_ERROR,
+        errorMessage,
+        errorField ? { field: errorField } : undefined
+      );
+    }
+
+    const { name, color, icon, budget } = parseResult.data;
+
+    // Create category in database
+    const category = await prisma.category.create({
+      data: {
+        name,
+        color,
+        icon,
+        budget: budget !== undefined ? new Prisma.Decimal(budget) : null,
+      },
+    });
+
+    // Return created category with 201 status
+    return successResponse(
+      {
+        id: category.id,
+        name: category.name,
+        color: category.color,
+        icon: category.icon,
+        budget: category.budget ? Number(category.budget) : null,
+        createdAt: category.createdAt.toISOString(),
+      },
+      201
+    );
+  } catch (error) {
+    // Handle Prisma unique constraint violation (duplicate name)
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      // P2002 is the error code for unique constraint violation
+      if (error.code === 'P2002') {
+        return errorResponse(
+          ErrorCode.CONFLICT,
+          'A category with this name already exists',
+          { field: 'name' }
+        );
+      }
+    }
+
+    // Log unexpected errors to console
+    console.error('Error creating category:', error);
+
+    // Return generic database error for unexpected errors
+    return errorResponse(
+      ErrorCode.DATABASE_ERROR,
+      'An unexpected error occurred while creating the category'
+    );
+  }
+}

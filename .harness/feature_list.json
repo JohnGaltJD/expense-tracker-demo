@@ -420,7 +420,7 @@
       "dependencies": [
         "P1-FND-003"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "types/expense.ts",
         "types/category.ts",
