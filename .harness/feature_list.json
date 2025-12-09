@@ -1293,7 +1293,7 @@
         "P2-UI-009",
         "P2-UI-010"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "app/expenses/page.tsx"
       ],
