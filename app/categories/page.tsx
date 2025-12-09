@@ -6,17 +6,9 @@ import CategoryList from '@/components/categories/CategoryList';
 import CategoryForm from '@/components/categories/CategoryForm';
 import Modal from '@/components/ui/Modal';
 import Button from '@/components/ui/Button';
+import { toast } from '@/lib/utils/toast';
 import type { CategoryWithExpenseCount } from '@/types/category';
 import type { Category } from '@/lib/validations/category';
-
-/**
- * Toast notification type
- */
-interface Toast {
-  id: string;
-  type: 'success' | 'error';
-  message: string;
-}
 
 /**
  * API response type for categories
@@ -40,55 +32,6 @@ interface CategoryApiResponse {
     code: string;
     message: string;
   };
-}
-
-/**
- * Toast notification component
- */
-function ToastNotification({ toast, onDismiss }: { toast: Toast; onDismiss: (id: string) => void }): JSX.Element {
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      onDismiss(toast.id);
-    }, 5000);
-    return () => clearTimeout(timer);
-  }, [toast.id, onDismiss]);
-
-  return (
-    <div
-      role="alert"
-      className={`flex items-center justify-between gap-4 px-4 py-3 rounded-lg shadow-lg ${
-        toast.type === 'success'
-          ? 'bg-green-50 text-green-800 border border-green-200'
-          : 'bg-red-50 text-red-800 border border-red-200'
-      }`}
-    >
-      <span>{toast.message}</span>
-      <button
-        onClick={() => onDismiss(toast.id)}
-        className="text-gray-400 hover:text-gray-600"
-        aria-label="Dismiss notification"
-      >
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-  );
-}
-
-/**
- * Toast container component
- */
-function ToastContainer({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id: string) => void }): JSX.Element | null {
-  if (toasts.length === 0) return null;
-
-  return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2">
-      {toasts.map((toast) => (
-        <ToastNotification key={toast.id} toast={toast} onDismiss={onDismiss} />
-      ))}
-    </div>
-  );
 }
 
 /**
@@ -176,24 +119,6 @@ export default function CategoriesPage(): JSX.Element {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // State for toast notifications
-  const [toasts, setToasts] = useState<Toast[]>([]);
-
-  /**
-   * Show a toast notification
-   */
-  const showToast = useCallback((type: 'success' | 'error', message: string) => {
-    const id = `toast-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-    setToasts((prev) => [...prev, { id, type, message }]);
-  }, []);
-
-  /**
-   * Dismiss a toast notification
-   */
-  const dismissToast = useCallback((id: string) => {
-    setToasts((prev) => prev.filter((toast) => toast.id !== id));
-  }, []);
-
   /**
    * Fetch categories from API
    */
@@ -208,10 +133,15 @@ export default function CategoriesPage(): JSX.Element {
       if (data.success && data.data) {
         setCategories(data.data);
       } else {
-        setError(data.error?.message || 'Failed to fetch categories');
+        const errorMessage = data.error?.message || 'Failed to fetch categories';
+        setError(errorMessage);
+        toast.error(errorMessage);
       }
     } catch (err) {
-      setError('Failed to fetch categories. Please try again.');
+      const errorMessage = 'Failed to fetch categories. Please try again.';
+      setError(errorMessage);
+      toast.error(errorMessage);
+      // Keep console.error for debugging purposes
       console.error('Error fetching categories:', err);
     } finally {
       setIsLoading(false);
@@ -239,14 +169,15 @@ export default function CategoriesPage(): JSX.Element {
       const data: CategoryApiResponse = await response.json();
 
       if (data.success) {
-        showToast('success', 'Category created successfully');
+        toast.success('Category created successfully');
         setIsAddModalOpen(false);
         await fetchCategories();
       } else {
-        showToast('error', data.error?.message || 'Failed to create category');
+        toast.error(data.error?.message || 'Failed to create category');
       }
     } catch (err) {
-      showToast('error', 'Failed to create category. Please try again.');
+      toast.error('Failed to create category. Please try again.');
+      // Keep console.error for debugging purposes
       console.error('Error creating category:', err);
     }
   };
@@ -269,15 +200,16 @@ export default function CategoriesPage(): JSX.Element {
       const data: CategoryApiResponse = await response.json();
 
       if (data.success) {
-        showToast('success', 'Category updated successfully');
+        toast.success('Category updated successfully');
         setIsEditModalOpen(false);
         setEditingCategory(null);
         await fetchCategories();
       } else {
-        showToast('error', data.error?.message || 'Failed to update category');
+        toast.error(data.error?.message || 'Failed to update category');
       }
     } catch (err) {
-      showToast('error', 'Failed to update category. Please try again.');
+      toast.error('Failed to update category. Please try again.');
+      // Keep console.error for debugging purposes
       console.error('Error updating category:', err);
     }
   };
@@ -312,16 +244,17 @@ export default function CategoriesPage(): JSX.Element {
       });
 
       if (response.status === 204) {
-        showToast('success', 'Category deleted successfully');
+        toast.success('Category deleted successfully');
         setIsDeleteDialogOpen(false);
         setDeleteCategory(null);
         await fetchCategories();
       } else {
         const data: CategoryApiResponse = await response.json();
-        showToast('error', data.error?.message || 'Failed to delete category');
+        toast.error(data.error?.message || 'Failed to delete category');
       }
     } catch (err) {
-      showToast('error', 'Failed to delete category. Please try again.');
+      toast.error('Failed to delete category. Please try again.');
+      // Keep console.error for debugging purposes
       console.error('Error deleting category:', err);
     } finally {
       setIsDeleting(false);
@@ -435,9 +368,6 @@ export default function CategoriesPage(): JSX.Element {
         onCancel={handleCancelDelete}
         isDeleting={isDeleting}
       />
-
-      {/* Toast Notifications */}
-      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

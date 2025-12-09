@@ -5,6 +5,7 @@ import { format, startOfMonth, endOfMonth } from 'date-fns';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import DatePicker from '@/components/ui/DatePicker';
+import { toast } from '@/lib/utils/toast';
 
 /**
  * Settings page with CSV export functionality
@@ -147,11 +148,14 @@ export default function SettingsPage(): React.JSX.Element {
       // Cleanup
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
+      toast.success('Export completed successfully');
     } catch (err) {
-      console.error('Error exporting CSV:', err);
       const errorMessage =
         err instanceof Error ? err.message : 'An unexpected error occurred while exporting';
       setError(errorMessage);
+      toast.error(errorMessage);
+      // Keep console.error for debugging purposes
+      console.error('Error exporting CSV:', err);
     } finally {
       setIsExporting(false);
     }

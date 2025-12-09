@@ -27,6 +27,7 @@ import TrendChart, {
 import TopCategories, {
   type TopCategoryData,
 } from '@/components/reports/TopCategories';
+import { toast } from '@/lib/utils/toast';
 
 /**
  * Date range for filtering reports
@@ -344,8 +345,11 @@ export default function ReportsPage(): React.ReactElement {
 
       setMonthlyData(monthData);
     } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'An unexpected error occurred';
+      setMonthlyError(errorMessage);
+      toast.error(errorMessage);
+      // Keep console.error for debugging purposes
       console.error('Error fetching monthly report:', err);
-      setMonthlyError(err instanceof Error ? err.message : 'An unexpected error occurred');
     } finally {
       setIsLoadingMonthly(false);
     }
@@ -394,10 +398,12 @@ export default function ReportsPage(): React.ReactElement {
       setCategoryData(comparisonData);
       setTopCategoryData(topCatData);
     } catch (err) {
-      console.error('Error fetching category report:', err);
       const errorMessage = err instanceof Error ? err.message : 'An unexpected error occurred';
       setCategoryError(errorMessage);
       setTopCategoriesError(errorMessage);
+      toast.error(errorMessage);
+      // Keep console.error for debugging purposes
+      console.error('Error fetching category report:', err);
     } finally {
       setIsLoadingCategory(false);
       setIsLoadingTopCategories(false);
@@ -433,8 +439,11 @@ export default function ReportsPage(): React.ReactElement {
 
       setTrendData(transformedTrendData);
     } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'An unexpected error occurred';
+      setTrendError(errorMessage);
+      toast.error(errorMessage);
+      // Keep console.error for debugging purposes
       console.error('Error fetching trend report:', err);
-      setTrendError(err instanceof Error ? err.message : 'An unexpected error occurred');
     } finally {
       setIsLoadingTrend(false);
     }

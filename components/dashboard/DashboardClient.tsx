@@ -16,6 +16,7 @@ import Modal from '@/components/ui/Modal';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import { formatCurrency } from '@/lib/utils/currency';
+import { toast } from '@/lib/utils/toast';
 import type {
   DashboardSummaryData,
   DashboardCategoryData,
@@ -410,15 +411,23 @@ export default function DashboardClient({
       const result: BudgetResponse = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(result.error?.message || 'Failed to save budget');
+        const errorMessage = result.error?.message || 'Failed to save budget';
+        toast.error(errorMessage);
+        throw new Error(errorMessage);
       }
 
       // Update local state
       setTotalBudget(amount);
       setIsBudgetModalOpen(false);
+      toast.success('Budget saved successfully');
 
       // Refresh the page data (triggers server-side re-fetch)
       router.refresh();
+    } catch (err) {
+      // Only log to console for debugging, toast is already shown above
+      console.error('Error saving budget:', err);
+      // Re-throw to let the form error handler catch it
+      throw err;
     } finally {
       setIsSubmittingBudget(false);
     }
