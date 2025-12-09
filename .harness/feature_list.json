@@ -203,7 +203,7 @@
       "dependencies": [
         "P1-FND-004"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "prisma/seed.ts"
       ],
