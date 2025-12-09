@@ -133,7 +133,7 @@
       "dependencies": [
         "P1-FND-002"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "prisma/schema.prisma"
       ],
