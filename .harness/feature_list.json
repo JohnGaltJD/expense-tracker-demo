@@ -1251,7 +1251,7 @@
         "P2-UI-008",
         "P2-UI-001"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/expenses/ExpenseList.tsx"
       ],
