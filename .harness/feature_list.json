@@ -1900,7 +1900,7 @@
         "P2-API-011",
         "P3-UI-017"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/reports/CategoryComparison.tsx"
       ],
