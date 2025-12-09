@@ -801,7 +801,7 @@
         "P1-FND-009",
         "P2-API-001"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "app/api/expenses/route.ts"
       ],
