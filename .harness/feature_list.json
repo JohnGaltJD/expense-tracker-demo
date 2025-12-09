@@ -461,7 +461,7 @@
         "P1-FND-007",
         "P1-FND-009"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "app/api/categories/route.ts"
       ],

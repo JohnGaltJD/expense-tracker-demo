@@ -5,6 +5,55 @@ import { createCategorySchema } from '@/lib/validations/category';
 import { successResponse, errorResponse, ErrorCode } from '@/lib/api-helpers';
 
 /**
+ * GET /api/categories
+ * Retrieves all categories with expense counts
+ *
+ * @returns 200 with array of categories on success
+ * @returns 500 with DATABASE_ERROR on unexpected errors
+ */
+export async function GET() {
+  try {
+    // Fetch all categories with expense counts, ordered by name ascending
+    const categories = await prisma.category.findMany({
+      orderBy: {
+        name: 'asc',
+      },
+      include: {
+        _count: {
+          select: {
+            expenses: true,
+          },
+        },
+      },
+    });
+
+    // Transform categories to response format
+    const formattedCategories = categories.map((category) => ({
+      id: category.id,
+      name: category.name,
+      color: category.color,
+      icon: category.icon,
+      budget: category.budget ? Number(category.budget) : null,
+      createdAt: category.createdAt.toISOString(),
+      _count: {
+        expenses: category._count.expenses,
+      },
+    }));
+
+    return successResponse(formattedCategories);
+  } catch (error) {
+    // Log unexpected errors to console
+    console.error('Error fetching categories:', error);
+
+    // Return generic database error for unexpected errors
+    return errorResponse(
+      ErrorCode.DATABASE_ERROR,
+      'An unexpected error occurred while fetching categories'
+    );
+  }
+}
+
+/**
  * POST /api/categories
  * Creates a new category with validation
  *
