@@ -382,7 +382,7 @@
         "P1-FND-001",
         "P1-FND-002"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/layout/Navigation.tsx",
         "components/layout/Header.tsx"
