@@ -1482,7 +1482,7 @@
       "dependencies": [
         "P2-UI-008"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/dashboard/RecentExpenses.tsx"
       ],
