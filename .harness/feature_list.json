@@ -1099,7 +1099,7 @@
         "P2-API-002",
         "P2-UI-007"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "app/expenses/new/page.tsx"
       ],
