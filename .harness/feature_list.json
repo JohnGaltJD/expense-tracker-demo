@@ -1,0 +1,2452 @@
+{
+  "project": "expense-tracker",
+  "version": "1.0",
+  "generated_at": "2025-12-09T20:44:31.912014+00:00",
+  "phases": [
+    {
+      "id": "P1",
+      "name": "Foundation & Infrastructure",
+      "order": 1,
+      "description": "Project initialization, database setup, shared utilities, and base layout"
+    },
+    {
+      "id": "P2",
+      "name": "Core Features",
+      "order": 2,
+      "description": "Category and expense CRUD, dashboard with basic visualizations"
+    },
+    {
+      "id": "P3",
+      "name": "Advanced Features",
+      "order": 3,
+      "description": "Budget tracking, reports/analytics, CSV export"
+    },
+    {
+      "id": "P4",
+      "name": "Polish & Quality",
+      "order": 4,
+      "description": "Loading states, error handling, responsive design, optimization"
+    }
+  ],
+  "features": [
+    {
+      "id": "P1-FND-001",
+      "phase": "P1",
+      "category": "FND",
+      "title": "Initialize Next.js 14 project with TypeScript and Tailwind",
+      "description": "Set up the base Next.js 14 project using App Router with TypeScript configuration, ESLint, and Tailwind CSS. Configure path aliases (@/*) and establish strict TypeScript settings.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "package.json exists with Next.js 14.x, React 18.x, TypeScript 5.x dependencies",
+        "tsconfig.json configured with strict mode and path aliases (@/*)",
+        "Tailwind CSS 3.x installed and configured in tailwind.config.ts",
+        "globals.css includes Tailwind directives",
+        "npm run dev starts development server without errors",
+        "npm run build completes without errors",
+        "npm run lint passes with no errors",
+        "npx tsc --noEmit passes with no errors"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [],
+      "status": "todo",
+      "files_to_create": [
+        "package.json",
+        "tsconfig.json",
+        ".eslintrc.json",
+        "next.config.js",
+        "tailwind.config.ts",
+        "app/globals.css",
+        "app/layout.tsx",
+        "app/page.tsx",
+        ".env.example",
+        ".gitignore"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Low risk - well documented standard setup. Ensure Next.js 14 with App Router (not Pages Router).",
+      "estimated_hours": 2,
+      "type": "foundation"
+    },
+    {
+      "id": "P1-FND-002",
+      "phase": "P1",
+      "category": "FND",
+      "title": "Install additional project dependencies",
+      "description": "Install Prisma, Zod, React Hook Form, Recharts, Lucide React, and date-fns libraries with correct versions.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "package.json includes @prisma/client 5.x and prisma 5.x (not v7)",
+        "package.json includes zod 3.x",
+        "package.json includes react-hook-form 7.x and @hookform/resolvers",
+        "package.json includes recharts 2.x",
+        "package.json includes lucide-react 0.x",
+        "package.json includes date-fns 3.x",
+        "npm install completes without errors",
+        "All dependencies resolve without conflicts"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-001"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "package.json",
+        "package-lock.json"
+      ],
+      "estimated_complexity": "simple",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Pin Prisma to v5.x to avoid v7 breaking changes in connection URL syntax.",
+      "estimated_hours": 1,
+      "type": "foundation"
+    },
+    {
+      "id": "P1-FND-003",
+      "phase": "P1",
+      "category": "FND",
+      "title": "Define Prisma schema with all data models",
+      "description": "Create Prisma schema defining Expense, Category, and Budget models with proper field types, relations, and constraints. Configure SQLite datasource.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "prisma/schema.prisma exists with datasource configured for SQLite",
+        "Expense model defined with id (cuid), amount (Decimal), description, categoryId, date (DateTime), notes (optional), createdAt, updatedAt",
+        "Category model defined with id (cuid), name (unique), color, icon, budget (optional Decimal), expenses relation, createdAt",
+        "Budget model defined with id (cuid), month (String), totalBudget (Decimal), createdAt",
+        "All relations properly defined with @relation decorators",
+        "amount fields use @db.Decimal(10, 2)",
+        "npx prisma generate completes without errors",
+        "npx prisma validate passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-002"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "prisma/schema.prisma"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use Prisma 5.x syntax. Store dates as DateTime, normalize to midnight UTC. Decimal for currency.",
+      "estimated_hours": 3,
+      "type": "foundation"
+    },
+    {
+      "id": "P1-FND-004",
+      "phase": "P1",
+      "category": "FND",
+      "title": "Run initial Prisma migration",
+      "description": "Create and apply the initial database migration to set up the SQLite database schema.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "npx prisma migrate dev --name init completes successfully",
+        "prisma/migrations/ folder contains initial migration",
+        "dev.db file created in project root or prisma/ folder",
+        "Database schema matches Prisma models",
+        "npx prisma studio opens and shows empty tables"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-003"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "dev.db",
+        "prisma/migrations/"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "simple",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Add dev.db to .gitignore. Document migration workflow for team.",
+      "estimated_hours": 1,
+      "type": "foundation"
+    },
+    {
+      "id": "P1-FND-005",
+      "phase": "P1",
+      "category": "FND",
+      "title": "Create database seed script with default categories",
+      "description": "Implement Prisma seed script to create 7 default categories (Food, Transport, Entertainment, Bills, Shopping, Health, Other) with appropriate colors and icons.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "prisma/seed.ts exists and exports async main function",
+        "Seed creates 7 categories: Food, Transport, Entertainment, Bills, Shopping, Health, Other",
+        "Each category has appropriate color (hex format) and Lucide icon name",
+        "Seed handles duplicate entries gracefully (upsert or check existence)",
+        "package.json includes prisma.seed config pointing to seed.ts",
+        "npx prisma db seed runs without errors",
+        "npx prisma studio shows 7 default categories",
+        "Running seed multiple times doesn't create duplicates"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-004"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "prisma/seed.ts"
+      ],
+      "files_to_modify": [
+        "package.json"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use upsert on category name to prevent duplicates. Choose distinct colors and relevant icons.",
+      "estimated_hours": 2,
+      "type": "foundation"
+    },
+    {
+      "id": "P1-FND-006",
+      "phase": "P1",
+      "category": "FND",
+      "title": "Create Prisma Client singleton",
+      "description": "Set up Prisma Client singleton in lib/db.ts to prevent multiple instances in development hot reload.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "lib/db.ts exists and exports prisma client instance",
+        "Implements singleton pattern for development (globalThis caching)",
+        "Can be imported and used: import { prisma } from '@/lib/db'",
+        "No warnings about multiple Prisma Client instances in dev logs",
+        "TypeScript recognizes prisma with full type information"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-004"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "lib/db.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "simple",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use standard Next.js Prisma Client singleton pattern from docs.",
+      "estimated_hours": 1,
+      "type": "foundation"
+    },
+    {
+      "id": "P1-FND-007",
+      "phase": "P1",
+      "category": "FND",
+      "title": "Create shared Zod validation schemas",
+      "description": "Define Zod schemas for Expense, Category, and Budget validation to be shared between client forms and API routes.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "lib/validations/expense.ts exports expenseSchema with amount (number, positive), description (string, max 200), categoryId (string, cuid), date (coerce to Date), notes (optional string, max 500)",
+        "lib/validations/category.ts exports categorySchema with name (string, max 50), color (string, hex format regex), icon (string), budget (optional number, positive)",
+        "lib/validations/budget.ts exports budgetSchema with month (string, YYYY-MM format regex), totalBudget (number, positive)",
+        "Each schema exports inferred TypeScript type",
+        "Schemas include appropriate error messages",
+        "npx tsc --noEmit passes with schemas imported"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-003"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "lib/validations/expense.ts",
+        "lib/validations/category.ts",
+        "lib/validations/budget.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Ensure amount validation allows decimals. Date coercion handles string and Date inputs.",
+      "estimated_hours": 2,
+      "type": "foundation"
+    },
+    {
+      "id": "P1-FND-008",
+      "phase": "P1",
+      "category": "FND",
+      "title": "Create utility functions for formatting",
+      "description": "Implement currency and date formatting utilities using Intl API and date-fns.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "lib/utils/currency.ts exports formatCurrency(amount: number): string using Intl.NumberFormat with USD",
+        "formatCurrency(1234.56) returns '$1,234.56'",
+        "formatCurrency(0) returns '$0.00'",
+        "lib/utils/date.ts exports formatDate, formatShortDate, formatMonthYear using date-fns",
+        "formatDate uses 'MMM d, yyyy' format (e.g., 'Jan 15, 2025')",
+        "All functions have TypeScript types and handle edge cases",
+        "npx tsc --noEmit passes with utilities imported"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-002"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "lib/utils/currency.ts",
+        "lib/utils/date.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Hardcode USD for V1. Use Intl.NumberFormat for consistency across browsers.",
+      "estimated_hours": 2,
+      "type": "foundation"
+    },
+    {
+      "id": "P1-FND-009",
+      "phase": "P1",
+      "category": "FND",
+      "title": "Create API response helper functions",
+      "description": "Implement standardized API response wrapper functions for success and error responses.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "lib/api-helpers.ts exports successResponse(data, status?) function returning NextResponse",
+        "lib/api-helpers.ts exports errorResponse(code, message, details?, status?) function",
+        "successResponse returns {success: true, data: ...} with appropriate status code",
+        "errorResponse returns {success: false, error: {code, message, details}} with status code",
+        "Error codes enum exported: VALIDATION_ERROR, NOT_FOUND, DATABASE_ERROR, CONFLICT",
+        "Functions properly typed with TypeScript generics",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-001"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "lib/api-helpers.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Ensure consistent error format across all API routes.",
+      "estimated_hours": 2,
+      "type": "foundation"
+    },
+    {
+      "id": "P1-FND-010",
+      "phase": "P1",
+      "category": "FND",
+      "title": "Create root layout with navigation",
+      "description": "Build the root layout with navigation menu linking to all main pages. Style with Tailwind using specified color scheme.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/layout.tsx is a Server Component with proper metadata",
+        "components/layout/Navigation.tsx created as Client Component with 'use client'",
+        "Navigation includes links: Dashboard (/), Expenses (/expenses), Categories (/categories), Reports (/reports), Settings (/settings)",
+        "Active page highlighted in navigation using usePathname",
+        "Navigation responsive: hamburger menu on mobile, full menu on desktop",
+        "Tailwind colors configured: primary blue-600, success green-500, warning yellow-500, danger red-500, background gray-50",
+        "npm run dev shows layout with navigation on all pages",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-001",
+        "P1-FND-002"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/layout/Navigation.tsx",
+        "components/layout/Header.tsx"
+      ],
+      "files_to_modify": [
+        "app/layout.tsx",
+        "tailwind.config.ts"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use 'use client' for Navigation due to usePathname hook. Keep layout as Server Component.",
+      "estimated_hours": 3,
+      "type": "foundation"
+    },
+    {
+      "id": "P1-FND-011",
+      "phase": "P1",
+      "category": "FND",
+      "title": "Create TypeScript type definitions",
+      "description": "Define TypeScript types complementing Prisma-generated types for API responses, form data, and component props.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "types/expense.ts exports types for ExpenseWithCategory, ExpenseFormData",
+        "types/category.ts exports types for CategoryWithExpenseCount, CategoryFormData",
+        "types/api.ts exports ApiResponse<T>, ApiError, PaginationMetadata types",
+        "Types properly integrate with Prisma-generated types (Prisma.Expense, etc.)",
+        "All types exported and usable across project",
+        "npx tsc --noEmit passes with types imported"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-003"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "types/expense.ts",
+        "types/category.ts",
+        "types/api.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use Prisma.ExpenseGetPayload for types with includes. Keep types close to usage.",
+      "estimated_hours": 2,
+      "type": "foundation"
+    },
+    {
+      "id": "P2-API-001",
+      "phase": "P2",
+      "category": "API",
+      "title": "Implement POST /api/categories endpoint",
+      "description": "Create API route to create new categories with validation. Prevent duplicate names.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/api/categories/route.ts exports POST function",
+        "Validates request body with categorySchema from lib/validations",
+        "Creates category using Prisma Client",
+        "Returns 201 with created category on success",
+        "Returns 400 with VALIDATION_ERROR on invalid input",
+        "Returns 409 with CONFLICT on duplicate name (unique constraint violation)",
+        "Returns 500 with DATABASE_ERROR on unexpected errors",
+        "Logs server errors to console",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-006",
+        "P1-FND-007",
+        "P1-FND-009"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/api/categories/route.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Handle Prisma unique constraint error (P2002) for duplicate names.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-API-002",
+      "phase": "P2",
+      "category": "API",
+      "title": "Implement GET /api/categories endpoint",
+      "description": "Create API route to list all categories with optional expense counts.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/api/categories/route.ts exports GET function",
+        "Returns all categories with _count: { expenses: true } included",
+        "Ordered by name ascending",
+        "Returns 200 with array of categories",
+        "Returns 500 on database errors",
+        "Response format: {success: true, data: [...]}",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-006",
+        "P1-FND-009"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "app/api/categories/route.ts"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Include expense count for UI display and delete validation.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-API-003",
+      "phase": "P2",
+      "category": "API",
+      "title": "Implement PUT /api/categories/[id] endpoint",
+      "description": "Create API route to update existing category with validation.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/api/categories/[id]/route.ts exports PUT function",
+        "Validates request body with categorySchema",
+        "Updates category by id using Prisma Client",
+        "Returns 200 with updated category on success",
+        "Returns 404 with NOT_FOUND if category doesn't exist",
+        "Returns 400 with VALIDATION_ERROR on invalid input",
+        "Returns 409 with CONFLICT on duplicate name",
+        "Returns 500 on unexpected errors",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-API-001"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/api/categories/[id]/route.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Check for P2025 error (record not found). Handle unique constraint violations.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-API-004",
+      "phase": "P2",
+      "category": "API",
+      "title": "Implement DELETE /api/categories/[id] endpoint with protection",
+      "description": "Create API route to delete categories, preventing deletion if expenses exist.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/api/categories/[id]/route.ts exports DELETE function",
+        "Counts expenses for category before deletion",
+        "Returns 400 with error message if expense count > 0: 'Cannot delete category with X expenses. Please reassign them first.'",
+        "Deletes category if no expenses exist",
+        "Returns 204 on successful deletion",
+        "Returns 404 with NOT_FOUND if category doesn't exist",
+        "Returns 500 on unexpected errors",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-API-002"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "app/api/categories/[id]/route.ts"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Critical: prevent data integrity issues. Count expenses first, then delete.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P2-UI-001",
+      "phase": "P2",
+      "category": "UI",
+      "title": "Create reusable UI components",
+      "description": "Build basic UI components (Button, Input, Card, Modal) styled with Tailwind.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/ui/Button.tsx created with variants (primary, secondary, danger) and sizes",
+        "components/ui/Input.tsx created with label, error message support",
+        "components/ui/Card.tsx created as container component",
+        "components/ui/Modal.tsx created with 'use client', overlay, close button",
+        "All components properly typed with TypeScript",
+        "All components use Tailwind utility classes",
+        "Components are reusable and accept common props",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-001"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/ui/Button.tsx",
+        "components/ui/Input.tsx",
+        "components/ui/Card.tsx",
+        "components/ui/Modal.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Modal requires 'use client' for state management. Keep components generic and reusable.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P2-UI-002",
+      "phase": "P2",
+      "category": "UI",
+      "title": "Create CategoryIcon component",
+      "description": "Build component to display category with colored icon from Lucide React.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/categories/CategoryIcon.tsx created as Client Component",
+        "Accepts props: iconName (string), color (hex string), size (optional)",
+        "Dynamically imports Lucide icon by name",
+        "Displays icon with category color",
+        "Handles invalid icon names gracefully (fallback icon)",
+        "TypeScript typed properly",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-002",
+        "P2-UI-001"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/categories/CategoryIcon.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use dynamic import for Lucide icons. Provide fallback for invalid icon names.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-UI-003",
+      "phase": "P2",
+      "category": "UI",
+      "title": "Create CategoryForm component",
+      "description": "Build form component for creating and editing categories using React Hook Form and Zod validation.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "components/categories/CategoryForm.tsx created as Client Component with 'use client'",
+        "Uses React Hook Form with zodResolver and categorySchema",
+        "Fields: name (text), color (color picker), icon (dropdown/grid), budget (optional number)",
+        "Shows inline validation errors below each field",
+        "Accepts props: initialData (optional), onSubmit, onCancel",
+        "Displays CategoryIcon preview as user selects icon and color",
+        "Submit button disabled during submission with loading state",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-001",
+        "P2-UI-002",
+        "P1-FND-007"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/categories/CategoryForm.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use 'use client' for React Hook Form. Provide good icon selection UX (searchable dropdown or grid).",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P2-UI-004",
+      "phase": "P2",
+      "category": "UI",
+      "title": "Create CategoryList component",
+      "description": "Build component to display list of categories with edit and delete actions.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/categories/CategoryList.tsx created as Client Component",
+        "Displays categories in grid or list layout",
+        "Shows CategoryIcon, name, expense count, budget (if set)",
+        "Edit and Delete buttons for each category",
+        "Delete button disabled if expense count > 0 with tooltip explaining why",
+        "Accepts props: categories, onEdit, onDelete",
+        "Empty state when no categories exist",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-002",
+        "P2-UI-001"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/categories/CategoryList.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Disable delete for categories with expenses. Show helpful tooltip.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-PAGE-001",
+      "phase": "P2",
+      "category": "PAGE",
+      "title": "Create category management page",
+      "description": "Build page for viewing, creating, editing, and deleting categories.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/categories/page.tsx created as Client Component with 'use client'",
+        "Fetches categories from GET /api/categories on mount",
+        "Displays CategoryList with all categories",
+        "Add Category button opens Modal with CategoryForm",
+        "Edit button opens Modal with CategoryForm pre-populated",
+        "Delete button shows confirmation dialog, calls DELETE endpoint",
+        "Shows error toast if delete fails due to existing expenses",
+        "Shows success toast on successful create/update/delete",
+        "Loading state while fetching categories",
+        "npx tsc --noEmit passes",
+        "npm run lint passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-API-002",
+        "P2-UI-003",
+        "P2-UI-004"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/categories/page.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Handle API errors gracefully. Show clear messages for delete failures.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P2-API-005",
+      "phase": "P2",
+      "category": "API",
+      "title": "Implement POST /api/expenses endpoint",
+      "description": "Create API route to create new expenses with validation.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/api/expenses/route.ts exports POST function",
+        "Validates request body with expenseSchema from lib/validations",
+        "Normalizes date to midnight UTC using startOfDay",
+        "Creates expense using Prisma Client",
+        "Returns 201 with created expense (including category relation)",
+        "Returns 400 with VALIDATION_ERROR on invalid input",
+        "Returns 404 if categoryId doesn't exist",
+        "Returns 500 with DATABASE_ERROR on unexpected errors",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-006",
+        "P1-FND-007",
+        "P1-FND-009",
+        "P2-API-001"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/api/expenses/route.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Normalize dates to midnight UTC. Validate categoryId exists.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-API-006",
+      "phase": "P2",
+      "category": "API",
+      "title": "Implement GET /api/expenses endpoint with filtering and pagination",
+      "description": "Create API route to list expenses with filters (date range, category, search) and pagination.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/api/expenses/route.ts exports GET function",
+        "Accepts query params: limit (default 20), offset (default 0), startDate, endDate, categoryId, search",
+        "Filters expenses by date range if startDate/endDate provided",
+        "Filters by categoryId if provided",
+        "Searches description field if search param provided (case-insensitive contains)",
+        "Returns expenses with category relation included",
+        "Ordered by date descending, then createdAt descending",
+        "Returns pagination metadata: total, limit, offset, hasMore",
+        "Returns 200 with {success: true, data: [...], pagination: {...}}",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-006",
+        "P1-FND-009"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "app/api/expenses/route.ts"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use Prisma where clause for filtering. Count total for pagination metadata.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P2-API-007",
+      "phase": "P2",
+      "category": "API",
+      "title": "Implement GET /api/expenses/[id] endpoint",
+      "description": "Create API route to fetch single expense by ID.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/api/expenses/[id]/route.ts exports GET function",
+        "Fetches expense by id with category relation included",
+        "Returns 200 with expense data on success",
+        "Returns 404 with NOT_FOUND if expense doesn't exist",
+        "Returns 500 on unexpected errors",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-API-005"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/api/expenses/[id]/route.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Include category relation for display. Handle not found case.",
+      "estimated_hours": 1,
+      "type": "feature"
+    },
+    {
+      "id": "P2-API-008",
+      "phase": "P2",
+      "category": "API",
+      "title": "Implement PUT /api/expenses/[id] endpoint",
+      "description": "Create API route to update existing expense with validation.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/api/expenses/[id]/route.ts exports PUT function",
+        "Validates request body with expenseSchema",
+        "Normalizes date to midnight UTC",
+        "Updates expense by id using Prisma Client",
+        "Returns 200 with updated expense (including category) on success",
+        "Returns 404 with NOT_FOUND if expense doesn't exist",
+        "Returns 400 with VALIDATION_ERROR on invalid input",
+        "Returns 500 on unexpected errors",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-API-005"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "app/api/expenses/[id]/route.ts"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Validate categoryId exists. Normalize dates consistently.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-API-009",
+      "phase": "P2",
+      "category": "API",
+      "title": "Implement DELETE /api/expenses/[id] endpoint",
+      "description": "Create API route to delete expense by ID.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/api/expenses/[id]/route.ts exports DELETE function",
+        "Deletes expense by id using Prisma Client",
+        "Returns 204 on successful deletion",
+        "Returns 404 with NOT_FOUND if expense doesn't exist",
+        "Returns 500 on unexpected errors",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-API-005"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "app/api/expenses/[id]/route.ts"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Handle not found case. No complex logic needed for delete.",
+      "estimated_hours": 1,
+      "type": "feature"
+    },
+    {
+      "id": "P2-UI-005",
+      "phase": "P2",
+      "category": "UI",
+      "title": "Create DatePicker component",
+      "description": "Build date picker component with default to today using HTML5 date input.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/ui/DatePicker.tsx created as Client Component",
+        "Uses HTML5 input type='date' for native picker",
+        "Accepts props: value (Date), onChange, label, error",
+        "Defaults to today's date if no value provided",
+        "Formats date to YYYY-MM-DD for input value",
+        "Converts input string back to Date object on change",
+        "Shows error message if provided",
+        "Styled consistently with other form inputs",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-001"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/ui/DatePicker.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "HTML5 date input has good browser support. Handle date string conversion carefully.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-UI-006",
+      "phase": "P2",
+      "category": "UI",
+      "title": "Create CategorySelector component",
+      "description": "Build dropdown component for selecting category from available options.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/categories/CategorySelector.tsx created as Client Component",
+        "Displays select dropdown with all categories",
+        "Each option shows CategoryIcon and category name",
+        "Accepts props: value (categoryId), onChange, categories, label, error",
+        "Shows error message if provided",
+        "Styled consistently with other form inputs",
+        "Works with React Hook Form (controlled component)",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-002",
+        "P2-API-002"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/categories/CategorySelector.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use native select for simplicity. Display icon using color in option text or background.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-UI-007",
+      "phase": "P2",
+      "category": "UI",
+      "title": "Create ExpenseForm component",
+      "description": "Build form component for creating and editing expenses using React Hook Form and Zod validation.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "components/expenses/ExpenseForm.tsx created as Client Component with 'use client'",
+        "Uses React Hook Form with zodResolver and expenseSchema",
+        "Fields: amount (number input with currency formatting), description (text), category (CategorySelector), date (DatePicker), notes (textarea, optional)",
+        "Amount input auto-formats to 2 decimal places on blur",
+        "Date defaults to today",
+        "Shows inline validation errors below each field",
+        "Accepts props: initialData (optional), onSubmit, onCancel, categories",
+        "Submit button disabled during submission with loading state",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-001",
+        "P2-UI-005",
+        "P2-UI-006",
+        "P1-FND-007"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/expenses/ExpenseForm.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use 'use client' for React Hook Form. Format currency input on blur for better UX.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P2-PAGE-002",
+      "phase": "P2",
+      "category": "PAGE",
+      "title": "Create new expense page",
+      "description": "Build page for creating a new expense.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/expenses/new/page.tsx created as Client Component with 'use client'",
+        "Fetches categories from GET /api/categories on mount",
+        "Displays ExpenseForm with empty initial data",
+        "Submits form data to POST /api/expenses",
+        "Redirects to /expenses on successful creation",
+        "Shows error toast on failure",
+        "Cancel button navigates back to /expenses",
+        "Loading state while submitting",
+        "npx tsc --noEmit passes",
+        "npm run lint passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-API-005",
+        "P2-API-002",
+        "P2-UI-007"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/expenses/new/page.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Handle navigation using useRouter. Show clear error messages.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-PAGE-003",
+      "phase": "P2",
+      "category": "PAGE",
+      "title": "Create edit expense page",
+      "description": "Build page for editing an existing expense.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/expenses/[id]/page.tsx created as Client Component with 'use client'",
+        "Fetches expense from GET /api/expenses/[id] on mount",
+        "Fetches categories from GET /api/categories",
+        "Displays ExpenseForm with expense data pre-populated",
+        "Submits form data to PUT /api/expenses/[id]",
+        "Redirects to /expenses on successful update",
+        "Shows error toast on failure",
+        "Shows 404 message if expense not found",
+        "Cancel button navigates back to /expenses",
+        "Loading state while fetching and submitting",
+        "npx tsc --noEmit passes",
+        "npm run lint passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-API-007",
+        "P2-API-008",
+        "P2-UI-007"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/expenses/[id]/page.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Handle both loading states (fetch and submit). Show 404 for invalid IDs.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P2-UI-008",
+      "phase": "P2",
+      "category": "UI",
+      "title": "Create ExpenseListItem component",
+      "description": "Build component to display a single expense in a list with edit and delete actions.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/expenses/ExpenseListItem.tsx created",
+        "Displays amount (formatted currency), description, category (with icon), date (formatted)",
+        "Shows notes if present (truncated or expandable)",
+        "Edit button navigates to /expenses/[id]",
+        "Delete button shows confirmation dialog, calls onDelete callback",
+        "Accepts props: expense (with category), onDelete",
+        "Mobile responsive: compact layout on small screens",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-001",
+        "P2-UI-002",
+        "P1-FND-008"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/expenses/ExpenseListItem.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Confirmation dialog prevents accidental deletes. Format all data for display.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-UI-009",
+      "phase": "P2",
+      "category": "UI",
+      "title": "Create ExpenseFilters component",
+      "description": "Build component with filters for date range, category, and search.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/expenses/ExpenseFilters.tsx created as Client Component",
+        "Inputs: startDate (DatePicker), endDate (DatePicker), categoryId (CategorySelector), search (text input)",
+        "Accepts props: filters (current values), onFilterChange, categories",
+        "onFilterChange called when any filter changes with updated filter object",
+        "Clear filters button resets all to defaults",
+        "Mobile responsive: stacked layout on small screens",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-005",
+        "P2-UI-006"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/expenses/ExpenseFilters.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Debounce search input to avoid excessive API calls.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P2-UI-010",
+      "phase": "P2",
+      "category": "UI",
+      "title": "Create ExpenseList component with pagination",
+      "description": "Build component to display paginated list of expenses.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/expenses/ExpenseList.tsx created",
+        "Maps expenses array to ExpenseListItem components",
+        "Pagination controls: Previous, Next, page info (showing X-Y of Z)",
+        "Accepts props: expenses, pagination (total, limit, offset, hasMore), onPageChange, onDelete",
+        "Empty state when no expenses match filters",
+        "Previous disabled on first page, Next disabled on last page",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-008",
+        "P2-UI-001"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/expenses/ExpenseList.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Calculate page numbers from offset/limit. Show helpful empty state.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-PAGE-004",
+      "phase": "P2",
+      "category": "PAGE",
+      "title": "Create expenses list page with filters and pagination",
+      "description": "Build main expenses page showing filtered, paginated list of expenses.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/expenses/page.tsx created as Client Component with 'use client'",
+        "Fetches categories and expenses on mount and when filters/pagination change",
+        "Displays ExpenseFilters component",
+        "Displays ExpenseList component with fetched data",
+        "Add Expense button navigates to /expenses/new",
+        "Delete calls DELETE /api/expenses/[id], refetches list on success",
+        "Updates URL query params with filter and pagination state",
+        "Loading state while fetching",
+        "Error state if fetch fails",
+        "npx tsc --noEmit passes",
+        "npm run lint passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-API-006",
+        "P2-API-009",
+        "P2-UI-009",
+        "P2-UI-010"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/expenses/page.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Sync filters with URL for bookmarkable state. Refetch after delete.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P2-API-010",
+      "phase": "P2",
+      "category": "API",
+      "title": "Implement GET /api/reports/summary endpoint",
+      "description": "Create API route to calculate spending summary for current month.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "app/api/reports/summary/route.ts exports GET function",
+        "Accepts optional query param: month (YYYY-MM format, defaults to current month)",
+        "Calculates total spent (sum of amounts) for specified month",
+        "Counts number of expenses for month",
+        "Calculates average expense amount",
+        "Returns 200 with {totalSpent, expenseCount, averageExpense, month}",
+        "Uses Prisma aggregate for efficient calculation",
+        "Returns 500 on errors",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-006",
+        "P1-FND-009"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/api/reports/summary/route.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use Prisma _sum, _count aggregates. Filter by month using date range.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-API-011",
+      "phase": "P2",
+      "category": "API",
+      "title": "Implement GET /api/reports/by-category endpoint",
+      "description": "Create API route to calculate spending grouped by category.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "app/api/reports/by-category/route.ts exports GET function",
+        "Accepts optional query params: startDate, endDate (defaults to current month)",
+        "Groups expenses by category using Prisma groupBy",
+        "Calculates sum of amounts per category",
+        "Includes category details (name, color, icon)",
+        "Returns array sorted by amount descending",
+        "Returns 200 with array of {categoryId, categoryName, color, icon, totalSpent, expenseCount, percentage}",
+        "Calculates percentage of total spending",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-006",
+        "P1-FND-009"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/api/reports/by-category/route.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use Prisma groupBy with _sum and _count. Join category data for details.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P2-UI-011",
+      "phase": "P2",
+      "category": "UI",
+      "title": "Create SpendingSummary dashboard card",
+      "description": "Build card component showing total spent this month.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/dashboard/SpendingSummary.tsx created",
+        "Displays total spent formatted as currency (large, prominent)",
+        "Shows label 'Total Spent This Month'",
+        "Shows expense count and average expense (smaller text)",
+        "Accepts props: totalSpent, expenseCount, averageExpense",
+        "Styled as Card component",
+        "Mobile responsive",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-001",
+        "P1-FND-008"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/dashboard/SpendingSummary.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Format all amounts as currency. Make total prominent.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-UI-012",
+      "phase": "P2",
+      "category": "UI",
+      "title": "Create SpendingByCategory pie chart component",
+      "description": "Build Recharts pie chart showing spending by category.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/dashboard/SpendingByCategory.tsx created as Client Component",
+        "Uses Recharts PieChart with proper imports",
+        "Displays pie chart with category data",
+        "Each slice colored with category color",
+        "Shows category names and amounts/percentages",
+        "Tooltip shows details on hover",
+        "Legend displays category names",
+        "Accepts props: data (array of {categoryName, color, totalSpent, percentage})",
+        "Empty state when no data",
+        "Responsive sizing",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-001",
+        "P1-FND-002"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/dashboard/SpendingByCategory.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use 'use client' for Recharts. Handle empty data gracefully.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P2-UI-013",
+      "phase": "P2",
+      "category": "UI",
+      "title": "Create RecentExpenses dashboard component",
+      "description": "Build component showing 5 most recent expenses on dashboard.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/dashboard/RecentExpenses.tsx created",
+        "Displays up to 5 most recent expenses",
+        "Uses simplified ExpenseListItem or custom layout",
+        "View All link navigates to /expenses",
+        "Accepts props: expenses (array, max 5)",
+        "Empty state when no expenses exist with CTA to add first expense",
+        "Styled as Card component",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-008"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/dashboard/RecentExpenses.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Limit to 5 expenses. Show helpful empty state with action.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P2-PAGE-005",
+      "phase": "P2",
+      "category": "PAGE",
+      "title": "Create dashboard page",
+      "description": "Build dashboard homepage showing spending summary, chart, and recent expenses.",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "app/page.tsx updated/created as Client Component with 'use client'",
+        "Fetches summary from GET /api/reports/summary on mount",
+        "Fetches by-category data from GET /api/reports/by-category",
+        "Fetches recent 5 expenses from GET /api/expenses?limit=5",
+        "Displays SpendingSummary component with summary data",
+        "Displays SpendingByCategory pie chart",
+        "Displays RecentExpenses component",
+        "Add Expense floating action button or prominent button",
+        "Grid layout: summary card, chart, recent expenses",
+        "Loading state while fetching data",
+        "Mobile responsive: stacked layout",
+        "npx tsc --noEmit passes",
+        "npm run lint passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-API-010",
+        "P2-API-011",
+        "P2-API-006",
+        "P2-UI-011",
+        "P2-UI-012",
+        "P2-UI-013"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "app/page.tsx"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Optimize for 2-second load time. Consider parallel fetches or Server Components with Suspense.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P3-API-012",
+      "phase": "P3",
+      "category": "API",
+      "title": "Implement budget calculations utility",
+      "description": "Create utility functions for calculating budget status and warnings.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "lib/utils/calculations.ts exports calculateBudgetStatus function",
+        "Function accepts spent (number) and budget (number), returns status object",
+        "Returns {percentage, status, isWarning, isOverBudget}",
+        "status is 'ok' | 'warning' | 'over'",
+        "isWarning true when percentage >= 80 and < 100",
+        "isOverBudget true when percentage >= 100",
+        "Handles edge cases (budget = 0, null values)",
+        "Properly typed with TypeScript",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-006"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "lib/utils/calculations.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Handle division by zero. Treat null budget as no limit (always ok).",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P3-UI-014",
+      "phase": "P3",
+      "category": "UI",
+      "title": "Create BudgetProgress component",
+      "description": "Build progress bar component showing budget usage with color coding.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "components/dashboard/BudgetProgress.tsx created",
+        "Displays progress bar with percentage filled",
+        "Shows spent / budget amounts (formatted currency)",
+        "Color coding: green (< 80%), yellow (80-99%), red (>= 100%)",
+        "Shows warning icon at 80%+, alert icon at 100%+",
+        "Accepts props: categoryName, spent, budget, color",
+        "Handles no budget set (shows N/A or hides)",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P3-API-012",
+        "P2-UI-001"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/dashboard/BudgetProgress.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Clear visual distinction between warning and over budget.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P3-UI-015",
+      "phase": "P3",
+      "category": "UI",
+      "title": "Add budget progress to dashboard",
+      "description": "Integrate budget progress bars for categories with budgets into dashboard.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "Dashboard page updated to fetch category budgets",
+        "Calculates spent per category from by-category report data",
+        "Displays BudgetProgress component for each category with budget set",
+        "Section titled 'Budget Tracking' or similar",
+        "Shows message if no budgets configured",
+        "Only shows categories with budget field populated",
+        "npx tsc --noEmit passes",
+        "npm run lint passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P3-UI-014",
+        "P2-PAGE-005",
+        "P2-API-011"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "app/page.tsx"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Filter to only categories with budget set. Calculate current month spending.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P3-API-013",
+      "phase": "P3",
+      "category": "API",
+      "title": "Implement POST and GET /api/budgets endpoints",
+      "description": "Create API routes for setting and retrieving monthly total budgets.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "app/api/budgets/route.ts exports POST function",
+        "POST validates with budgetSchema, creates or updates budget for month (upsert)",
+        "POST returns 201 with budget data",
+        "app/api/budgets/route.ts exports GET function",
+        "GET accepts month query param (defaults to current month)",
+        "GET returns budget for specified month or 404 if not set",
+        "Both handle validation and database errors",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-006",
+        "P1-FND-007",
+        "P1-FND-009"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/api/budgets/route.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use upsert for month to allow updates. Month format YYYY-MM.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P3-UI-016",
+      "phase": "P3",
+      "category": "UI",
+      "title": "Add total budget setting to dashboard",
+      "description": "Add UI element to set and display total monthly budget on dashboard with progress.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "Dashboard fetches total budget from GET /api/budgets for current month",
+        "Displays total budget progress bar above category budgets",
+        "Shows 'Set Budget' button if no budget configured",
+        "Button/link opens modal or inline form to set budget amount",
+        "Form submits to POST /api/budgets",
+        "Refetches data after budget set",
+        "Shows warning/alert visual indicators based on spending",
+        "npx tsc --noEmit passes",
+        "npm run lint passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P3-API-013",
+        "P3-UI-014",
+        "P2-PAGE-005"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "app/page.tsx"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Simple modal form for budget input. Independent from category budgets.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P3-API-014",
+      "phase": "P3",
+      "category": "API",
+      "title": "Implement GET /api/reports/monthly endpoint",
+      "description": "Create API route for detailed monthly spending analysis with week breakdown.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "app/api/reports/monthly/route.ts exports GET function",
+        "Accepts query param: month (YYYY-MM, defaults to current)",
+        "Returns summary stats: totalSpent, expenseCount, averageExpense",
+        "Returns weeklyBreakdown: array of {weekNumber, startDate, endDate, totalSpent, expenseCount}",
+        "Uses date-fns for week calculations",
+        "Returns 200 with comprehensive monthly data",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-006",
+        "P1-FND-009"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/api/reports/monthly/route.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Week boundary calculation with date-fns. Consider week starting Monday vs Sunday.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P3-API-015",
+      "phase": "P3",
+      "category": "API",
+      "title": "Implement GET /api/reports/trend endpoint",
+      "description": "Create API route for spending trend over time with configurable range.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "app/api/reports/trend/route.ts exports GET function",
+        "Accepts query params: startDate, endDate, granularity (day|week|month, defaults to day)",
+        "Groups expenses by date period based on granularity",
+        "Returns array of {period, date, totalSpent, expenseCount}",
+        "Aggregates data appropriately for time range (daily for < 90 days, weekly for < 6 months, monthly otherwise)",
+        "Returns 200 with trend data",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-006",
+        "P1-FND-009"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/api/reports/trend/route.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Optimize for large date ranges with aggregation. Use Prisma groupBy creatively.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P3-UI-017",
+      "phase": "P3",
+      "category": "UI",
+      "title": "Create chart components for reports",
+      "description": "Build reusable chart wrapper components for BarChart and LineChart using Recharts.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "components/charts/BarChart.tsx created as Client Component",
+        "components/charts/LineChart.tsx created as Client Component",
+        "Both use Recharts with proper imports",
+        "BarChart accepts: data, xKey, yKey, xLabel, yLabel, colors",
+        "LineChart accepts: data, xKey, yKey, xLabel, yLabel, color",
+        "Both include responsive container, tooltip, legend, axes",
+        "Styled consistently with app theme",
+        "Handle empty data gracefully",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-002"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/charts/BarChart.tsx",
+        "components/charts/LineChart.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use 'use client' for Recharts. Provide sensible defaults and responsive sizing.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P3-UI-018",
+      "phase": "P3",
+      "category": "UI",
+      "title": "Create MonthlySummary report component",
+      "description": "Build component displaying monthly summary with weekly breakdown.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "components/reports/MonthlySummary.tsx created",
+        "Displays summary stats: total spent, expense count, average",
+        "Shows BarChart of weekly spending",
+        "Month selector dropdown to change month",
+        "Accepts props: monthData, onMonthChange",
+        "Formatted currency and dates",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P3-API-014",
+        "P2-UI-001",
+        "P3-UI-017"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/reports/MonthlySummary.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Format weeks clearly. Allow easy month navigation.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P3-UI-019",
+      "phase": "P3",
+      "category": "UI",
+      "title": "Create CategoryComparison report component",
+      "description": "Build component with bar chart comparing spending across categories.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "components/reports/CategoryComparison.tsx created",
+        "Displays BarChart with categories on x-axis, amounts on y-axis",
+        "Bars colored with category colors",
+        "Sorted by amount descending",
+        "Shows top N categories (e.g., top 10)",
+        "Accepts props: categoryData",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-API-011",
+        "P3-UI-017"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/reports/CategoryComparison.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Limit to top categories for readability. Use category colors.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P3-UI-020",
+      "phase": "P3",
+      "category": "UI",
+      "title": "Create TrendChart report component",
+      "description": "Build component with line chart showing spending trend over time.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "components/reports/TrendChart.tsx created",
+        "Displays LineChart with date on x-axis, amount on y-axis",
+        "Time range selector: Last 30 days, 6 months, Year, All time, Custom",
+        "Fetches data based on selected range",
+        "Accepts props: trendData, onRangeChange",
+        "Formatted dates and currency",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P3-API-015",
+        "P3-UI-017"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/reports/TrendChart.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Default to 6 months. Format x-axis dates appropriately for range.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P3-UI-021",
+      "phase": "P3",
+      "category": "UI",
+      "title": "Create TopCategories report component",
+      "description": "Build component showing ranked list of top spending categories.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "components/reports/TopCategories.tsx created",
+        "Displays ranked list (1, 2, 3...) of categories",
+        "Shows CategoryIcon, name, amount, percentage of total",
+        "Sorted by amount descending",
+        "Shows top 5 or 10 categories",
+        "Accepts props: categoryData",
+        "Visual rank indicators (medals for top 3?)",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-API-011",
+        "P2-UI-002"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/reports/TopCategories.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Clear ranking display. Show percentages for context.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P3-PAGE-006",
+      "phase": "P3",
+      "category": "PAGE",
+      "title": "Create reports page",
+      "description": "Build comprehensive reports page with all analytics visualizations.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "app/reports/page.tsx created as Client Component with 'use client'",
+        "Fetches data for all report components",
+        "Displays MonthlySummary section",
+        "Displays CategoryComparison chart",
+        "Displays TrendChart",
+        "Displays TopCategories list",
+        "Date range filter affects all reports",
+        "Loading states for each section",
+        "Mobile responsive: stacked layout",
+        "npx tsc --noEmit passes",
+        "npm run lint passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P3-UI-018",
+        "P3-UI-019",
+        "P3-UI-020",
+        "P3-UI-021"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/reports/page.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Coordinate data fetching for all reports. Consider caching or parallel fetches.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P3-API-016",
+      "phase": "P3",
+      "category": "API",
+      "title": "Implement CSV generation utility",
+      "description": "Create utility function to generate CSV from expense data.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "lib/utils/csv.ts exports generateExpenseCSV function",
+        "Accepts array of expenses (with category) and options (includeAllFields)",
+        "Generates CSV string with proper headers",
+        "Default fields: Date, Amount, Category, Description, Notes",
+        "Optional all fields: includes IDs, timestamps",
+        "Properly escapes CSV special characters (quotes, commas)",
+        "Returns CSV string with newlines",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [],
+      "status": "todo",
+      "files_to_create": [
+        "lib/utils/csv.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Proper CSV escaping critical. Test with special characters in descriptions.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P3-API-017",
+      "phase": "P3",
+      "category": "API",
+      "title": "Implement GET /api/exports/csv endpoint",
+      "description": "Create API route to export expenses as CSV with date range filtering.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "app/api/exports/csv/route.ts exports GET function",
+        "Accepts query params: startDate, endDate, includeAllFields (boolean)",
+        "Fetches expenses within date range with category included",
+        "Limit to 1000 expenses max, return 400 if exceeded with message",
+        "Generates CSV using utility function",
+        "Returns Response with CSV content",
+        "Sets headers: Content-Type: text/csv, Content-Disposition: attachment; filename=expenses-YYYY-MM-DD.csv",
+        "Returns 400 if date range invalid or too large",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P3-API-016",
+        "P1-FND-006"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/api/exports/csv/route.ts"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Limit export size to prevent timeout. Use streaming for very large exports if needed.",
+      "estimated_hours": 3,
+      "type": "feature"
+    },
+    {
+      "id": "P3-UI-022",
+      "phase": "P3",
+      "category": "UI",
+      "title": "Create export settings page",
+      "description": "Build settings page with CSV export functionality.",
+      "priority": "medium",
+      "acceptance_criteria": [
+        "app/settings/page.tsx created as Client Component with 'use client'",
+        "Export section with date range pickers (startDate, endDate)",
+        "Checkbox: Include all fields",
+        "Export button triggers GET /api/exports/csv with params",
+        "Downloads CSV file on success",
+        "Shows error message if export fails or exceeds limit",
+        "Default date range: current month",
+        "Loading state on export button during generation",
+        "npx tsc --noEmit passes",
+        "npm run lint passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P3-API-017",
+        "P2-UI-005",
+        "P2-UI-001"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "app/settings/page.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Handle download using window.open or anchor click. Show clear error for large exports.",
+      "estimated_hours": 2,
+      "type": "feature"
+    },
+    {
+      "id": "P4-UI-023",
+      "phase": "P4",
+      "category": "UI",
+      "title": "Create loading skeleton components",
+      "description": "Build skeleton loader components for lists and cards.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/ui/Skeleton.tsx created for generic skeleton elements",
+        "components/expenses/ExpenseListSkeleton.tsx created",
+        "components/dashboard/DashboardSkeleton.tsx created",
+        "Skeletons use Tailwind animate-pulse",
+        "Match layout of actual components",
+        "Provide good perceived performance",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-001"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/ui/Skeleton.tsx",
+        "components/expenses/ExpenseListSkeleton.tsx",
+        "components/dashboard/DashboardSkeleton.tsx"
+      ],
+      "files_to_modify": [],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Skeletons improve perceived performance. Keep layouts matching real components.",
+      "estimated_hours": 2,
+      "type": "quality"
+    },
+    {
+      "id": "P4-UI-024",
+      "phase": "P4",
+      "category": "UI",
+      "title": "Create Toast notification system",
+      "description": "Build toast notification component for operation feedback.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/ui/Toast.tsx created as Client Component",
+        "lib/utils/toast.ts exports toast helper functions: toast.success, toast.error, toast.info",
+        "Toast appears in corner (top-right) with auto-dismiss after 3-5 seconds",
+        "Supports different types: success (green), error (red), info (blue)",
+        "Multiple toasts stack vertically",
+        "Close button on each toast",
+        "Uses React context or global state for management",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-001"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/ui/Toast.tsx",
+        "components/ui/ToastProvider.tsx",
+        "lib/utils/toast.ts"
+      ],
+      "files_to_modify": [
+        "app/layout.tsx"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use context provider in root layout. Keep toast API simple.",
+      "estimated_hours": 2,
+      "type": "quality"
+    },
+    {
+      "id": "P4-UI-025",
+      "phase": "P4",
+      "category": "UI",
+      "title": "Create ErrorBoundary component",
+      "description": "Build React error boundary to catch and display errors gracefully.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "components/ErrorBoundary.tsx created as Class Component",
+        "Catches JavaScript errors in child component tree",
+        "Displays user-friendly error message",
+        "Shows 'Try again' or 'Go home' button",
+        "Logs error details to console",
+        "Prevents entire app crash",
+        "Wrapped around app content in layout",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P2-UI-001"
+      ],
+      "status": "todo",
+      "files_to_create": [
+        "components/ErrorBoundary.tsx"
+      ],
+      "files_to_modify": [
+        "app/layout.tsx"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use Class Component for error boundary. Log errors but don't expose to user.",
+      "estimated_hours": 2,
+      "type": "quality"
+    },
+    {
+      "id": "P4-UI-026",
+      "phase": "P4",
+      "category": "UI",
+      "title": "Add loading and empty states throughout app",
+      "description": "Integrate skeleton loaders and empty states into all pages and lists.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "Dashboard shows DashboardSkeleton while loading",
+        "Expense list shows ExpenseListSkeleton while loading",
+        "Category list shows loading state",
+        "All empty states have helpful message and CTA button",
+        "No blank screens during data fetching",
+        "Loading states use Suspense where appropriate",
+        "npx tsc --noEmit passes",
+        "npm run lint passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P4-UI-023",
+        "P2-PAGE-004",
+        "P2-PAGE-005"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "app/page.tsx",
+        "app/expenses/page.tsx",
+        "app/categories/page.tsx",
+        "app/reports/page.tsx"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Consistent loading UX across app. Empty states guide user to next action.",
+      "estimated_hours": 2,
+      "type": "quality"
+    },
+    {
+      "id": "P4-UI-027",
+      "phase": "P4",
+      "category": "UI",
+      "title": "Replace console.error with toast notifications",
+      "description": "Update all error handling to show user-friendly toast messages instead of just console errors.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "All API call error handling shows toast.error with user-friendly message",
+        "Form submission errors show inline validation + toast for network errors",
+        "Delete confirmations show toast on success",
+        "Create/update operations show success toast",
+        "No user-facing console.error calls remain",
+        "Console logs kept for debugging but not shown to user",
+        "npx tsc --noEmit passes",
+        "npm run lint passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P4-UI-024"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "app/page.tsx",
+        "app/expenses/page.tsx",
+        "app/expenses/new/page.tsx",
+        "app/expenses/[id]/page.tsx",
+        "app/categories/page.tsx"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Consistent error messaging. User-friendly, actionable messages.",
+      "estimated_hours": 2,
+      "type": "quality"
+    },
+    {
+      "id": "P4-PERF-001",
+      "phase": "P4",
+      "category": "PERF",
+      "title": "Add database indexes for performance",
+      "description": "Add Prisma indexes to frequently queried fields to improve query performance.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "Expense model has index on date field: @@index([date])",
+        "Expense model has index on categoryId field: @@index([categoryId])",
+        "Category model has unique index on name: @@unique([name]) (already required)",
+        "Run prisma migrate dev to create migration",
+        "Verify indexes exist in database",
+        "Dashboard load time < 2 seconds with sample data",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P1-FND-003"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "prisma/schema.prisma"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Indexes critical for date range and category filtering performance.",
+      "estimated_hours": 1,
+      "type": "quality"
+    },
+    {
+      "id": "P4-PERF-002",
+      "phase": "P4",
+      "category": "PERF",
+      "title": "Optimize dashboard data fetching",
+      "description": "Optimize dashboard to meet 2-second load time requirement through efficient queries and parallel fetching.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "Dashboard uses parallel fetches (Promise.all) for independent data",
+        "API routes use Prisma aggregations instead of fetching all records",
+        "Chart data limited to reasonable data points (aggregate if > 100 points)",
+        "Recent expenses limited to 5 with single query",
+        "Dashboard loads in under 2 seconds with up to 1000 expense records",
+        "No unnecessary re-fetches or re-renders",
+        "Consider using Server Components for initial data fetch",
+        "npx tsc --noEmit passes"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P4-PERF-001",
+        "P2-PAGE-005"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "app/page.tsx"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Use Promise.all for parallel fetches. Consider Server Components with Suspense.",
+      "estimated_hours": 2,
+      "type": "quality"
+    },
+    {
+      "id": "P4-TEST-001",
+      "phase": "P4",
+      "category": "TEST",
+      "title": "Manual testing and bug fixes",
+      "description": "Comprehensive manual testing of all features across desktop and mobile, fixing any bugs found.",
+      "priority": "high",
+      "acceptance_criteria": [
+        "All CRUD operations work correctly (create, read, update, delete)",
+        "All forms validate correctly and show clear error messages",
+        "All filters and pagination work as expected",
+        "All charts render correctly with real data",
+        "CSV export produces valid, importable file",
+        "Budget warnings and alerts appear at correct thresholds",
+        "Mobile responsive: all pages work on small screens",
+        "Navigation works correctly, active page highlighted",
+        "No console errors in browser console",
+        "All success criteria from spec verified",
+        "Document any known issues or limitations"
+      ],
+      "test_commands": [
+        "npm run lint",
+        "npx tsc --noEmit"
+      ],
+      "dependencies": [
+        "P4-UI-026",
+        "P4-UI-027",
+        "P4-PERF-002"
+      ],
+      "status": "todo",
+      "files_to_create": [],
+      "files_to_modify": [
+        "README.md"
+      ],
+      "estimated_complexity": "medium",
+      "attempt_count": 0,
+      "last_error": null,
+      "risk_notes": "Test thoroughly on both desktop and mobile. Fix all critical bugs before completion.",
+      "estimated_hours": 4,
+      "type": "quality"
+    }
+  ]
+}

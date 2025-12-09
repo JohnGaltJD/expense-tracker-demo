@@ -1,0 +1,34 @@
+{
+  "project": "expense-tracker",
+  "started_at": "2025-12-09T20:44:31.914777+00:00",
+  "halted": true,
+  "stats": {
+    "todo": 64,
+    "in_progress": 0,
+    "done": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "total_features": 64,
+    "total_attempts": 0
+  },
+  "sessions": [
+    {
+      "session_id": "20251209_154933",
+      "started_at": "2025-12-09T15:49:33.009462",
+      "features_attempted": 0,
+      "features_completed": 0,
+      "features_failed": 0,
+      "status": "halted",
+      "current_feature": null,
+      "last_updated": "2025-12-09T15:49:33.018066",
+      "duration_seconds": 0.008605
+    }
+  ],
+  "current_phase": "P1",
+  "initialization": {
+    "initialized_at": "2025-12-09T20:44:31.914777+00:00",
+    "spec_path": "/Users/keaton/test-apps/expense-tracker/app_spec.md",
+    "model": "claude-sonnet-4-5-20250929"
+  },
+  "last_updated": "2025-12-09T15:49:33.018061"
+}
