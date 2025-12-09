@@ -645,7 +645,7 @@
         "P1-FND-002",
         "P2-UI-001"
       ],
-      "status": "todo",
+      "status": "done",
       "files_to_create": [
         "components/categories/CategoryIcon.tsx"
       ],
